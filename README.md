@@ -19,6 +19,11 @@ This project compares all 20 clubs in the 2025–26 men’s English Premier Leag
 
 See the Notebook for the tables, charts, and chart-design notes that support these comparisons.
 
+## Visualizations
+
+- [Home and away points by club](figures/home-away-points.png) · Chelsea and Fulham both earned 52 points. Chelsea split its points 26–26, while Fulham earned 35 at home and 17 away.
+- [Points by half-time state](figures/points-by-halftime-state.png) · Each bar divides a club's season points by whether it was leading, level, or trailing at half-time.
+
 ## Project files
 
 Keep this structure when you clone or download the repository.
@@ -27,7 +32,11 @@ Keep this structure when you clone or download the repository.
 project-folder/
 ├── README.md
 ├── CODEBOOK.md
+├── requirements.txt
 ├── cisc7204-Class_G-Team_02-SemesterProject_analyse.ipynb
+├── figures/
+│   ├── home-away-points.png
+│   └── points-by-halftime-state.png
 └── Datasets/
     ├── season-2526.csv
     ├── players_data-2025_2026.csv
@@ -38,7 +47,7 @@ project-folder/
 - The [codebook](CODEBOOK.md) lists the fields used in the analysis, derived measures, and data checks.
 - The **Datasets** folder contains the three CSV files required to run the Notebook. Keep the folder name and file names as shown.
 
-## Data sources
+## Data sources and usage permissions
 
 | File | Contents | Source |
 | --- | --- | --- |
@@ -46,9 +55,14 @@ project-folder/
 | `players_data-2025_2026.csv` | 2,839 player-club records from five leagues. The Notebook keeps 551 Premier League records. | [Football Players Stats 2025–2026, Hubert Sidorowicz](https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026) |
 | `team_analysis.csv` | 20 club rows from the team’s Assignment 01 summary. Used to check the match statistics rebuilt by the Notebook. | Team-generated comparison file |
 
-The stadium coordinates and region groups are defined in the Notebook. The map uses [Natural Earth](https://www.naturalearthdata.com/) base layers at a scale of 1:10 million.
+- **Match results.** DataHub labels the published database [ODC-PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/) and credits Football-Data as its source. Football-Data's [fair usage policy](https://football-data.co.uk/contact.php) describes permitted direct downloads for personal or academic research. These are separate terms for the DataHub package and the upstream service.
+- **Player statistics.** The publisher's [Kaggle dataset](https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026) lists the MIT license. Its listing supplies the license metadata for that distribution.
+- **Assignment 01 comparison file.** The team prepared this table for the course and uses it here as a validation reference.
+- **Map layers.** The stadium coordinates and region groups are defined in the Notebook. The 1:10 million base layers come from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), which publishes its map data in the public domain.
 
 ## Install and run
+
+The notebook was verified from top to bottom with Python 3.13 and the versions in `requirements.txt`.
 
 1. Clone or download the repository. Open a terminal in the folder containing the Notebook and `Datasets/`. The Notebook uses the working directory to find the CSVs.
 2. Create and activate a Python 3 virtual environment. If you already have a dedicated Python environment, activate it and go to step 3.
@@ -63,7 +77,7 @@ The stadium coordinates and region groups are defined in the Notebook. The map u
 3. Install the Notebook app and analysis packages in the active environment.
 
    ```sh
-   python -m pip install notebook ipykernel numpy pandas matplotlib seaborn empiricaldist cartopy scipy scikit-learn
+   python -m pip install -r requirements.txt
    ```
 
 4. Register the active environment as a Jupyter kernel and open the Notebook.
